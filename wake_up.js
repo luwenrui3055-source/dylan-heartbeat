@@ -698,9 +698,13 @@ ${historyText}`
     console.log("缺少 TARGET_API_URL / TARGET_API_KEY / MODEL_NAME，跳过本次唤醒");
     return;
   }
-
+  
   console.log("🔑 使用密钥前缀:", process.env.TARGET_API_KEY?.slice(0, 10));
   console.log("🌐 请求URL:", process.env.TARGET_API_URL);
+
+  const model = process.env.WAKE_MODEL || "gemini-3-flash-preview";
+  console.log("🤖 使用模型:", model);
+
   const response = await fetch(process.env.TARGET_API_URL, {
     method: "POST",
     headers: {
@@ -708,14 +712,14 @@ ${historyText}`
       Authorization: `Bearer ${process.env.TARGET_API_KEY}`
     },
     body: JSON.stringify({
-      model: "gemini-3-flash-preview",
+      model: model,
       messages: wakeMessages,
       temperature: 0.8,
       top_p: 0.95,
       stream: false
     })
   });
-
+  
   const responseText = await response.text();
   let data;
   try {
