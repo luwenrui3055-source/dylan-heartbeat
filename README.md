@@ -218,6 +218,8 @@ nano .env   # 也可直接用文本编辑器打开 .env 文件修改
 ```env
 TARGET_API_URL=https://你的API地址/v1/chat/completions
 TARGET_API_KEY=sk-你的APIKey
+TARGET_API_CF_ACCESS_CLIENT_ID=
+TARGET_API_CF_ACCESS_CLIENT_SECRET=
 GATEWAY_API_KEY=请改成随机长密码
 MODEL_NAME=你的模型
 BARK_KEY=你的Bark设备Key
@@ -251,6 +253,8 @@ RESTART_COMMAND=pm2 restart gateway wake-up --update-env
 ADMIN_USER=admin
 ADMIN_PASSWORD=你的强密码
 ```
+
+如果上游 API 域名由 Cloudflare Access 的 Service Auth 保护，可选填写 `TARGET_API_CF_ACCESS_CLIENT_ID` 和 `TARGET_API_CF_ACCESS_CLIENT_SECRET`。Gateway 转发与自动唤醒都会带上这两个请求头。请把它们作为 Coolify 环境变量保存，不要提交真实值到 GitHub。未设置时，服务仍只发送 `Authorization: Bearer TARGET_API_KEY`。
 
 图片消息说明：
 
