@@ -9,6 +9,7 @@ const {
   resolveTimeZone,
   zonedWallTimeToDate
 } = require("./time_utils");
+const { buildTargetApiHeaders } = require("./target_api_headers");
 
 const TIMELINE_PATH = path.join(__dirname, "diary", "enhanced_messages.json");
 const PORT = Number(process.env.PORT) || 3000;
@@ -707,10 +708,7 @@ ${historyText}`
 
   const response = await fetch(process.env.TARGET_API_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.TARGET_API_KEY}`
-    },
+    headers: buildTargetApiHeaders(),
     body: JSON.stringify({
       model: model,
       messages: wakeMessages,
