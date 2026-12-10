@@ -8,6 +8,7 @@ const {
   resolveTimeZone,
   zonedWallTimeToDate
 } = require("./time_utils");
+const { buildTargetApiHeaders } = require("./target_api_headers");
 
 const DEFAULT_BODY_LIMIT_MB = 50;
 
@@ -716,10 +717,7 @@ app.post("/v1/chat/completions", async (req, reply) => {
     // 请求模型
     const response = await fetch(TARGET_API_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.TARGET_API_KEY}`
-      },
+      headers: buildTargetApiHeaders(),
       body: JSON.stringify({ ...body, messages: llmMessages })
     });
 
