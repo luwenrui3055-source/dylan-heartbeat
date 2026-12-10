@@ -222,6 +222,7 @@ TARGET_API_CF_ACCESS_CLIENT_ID=
 TARGET_API_CF_ACCESS_CLIENT_SECRET=
 GATEWAY_API_KEY=请改成随机长密码
 MODEL_NAME=你的模型
+WAKE_MODEL=
 BARK_KEY=你的Bark设备Key
 CUSTOM_ICON_URL=https://你的图标URL（可选）
 ALLOW_PUBLIC_API=false
@@ -254,7 +255,7 @@ ADMIN_USER=admin
 ADMIN_PASSWORD=你的强密码
 ```
 
-如果上游 API 域名由 Cloudflare Access 的 Service Auth 保护，可选填写 `TARGET_API_CF_ACCESS_CLIENT_ID` 和 `TARGET_API_CF_ACCESS_CLIENT_SECRET`。Gateway 转发与自动唤醒都会带上这两个请求头。请把它们作为 Coolify 环境变量保存，不要提交真实值到 GitHub。未设置时，服务仍只发送 `Authorization: Bearer TARGET_API_KEY`。
+如果上游 API 域名由 Cloudflare Access 的 Service Auth 保护，可选填写 `TARGET_API_CF_ACCESS_CLIENT_ID` 和 `TARGET_API_CF_ACCESS_CLIENT_SECRET`。Gateway 转发与自动唤醒都会带上这两个请求头。请把它们作为 Coolify 环境变量保存，不要提交真实值到 GitHub。未设置时，服务仍只发送 `Authorization: Bearer TARGET_API_KEY`。自动唤醒默认沿用 `MODEL_NAME`；如需使用不同模型，可设置 `WAKE_MODEL`。
 
 图片消息说明：
 
