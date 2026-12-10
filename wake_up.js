@@ -9,6 +9,7 @@ const {
   resolveTimeZone,
   zonedWallTimeToDate
 } = require("./time_utils");
+const { buildTargetApiHeaders } = require("./target_api_headers");
 
 const TIMELINE_PATH = path.join(__dirname, "diary", "enhanced_messages.json");
 const PORT = Number(process.env.PORT) || 3000;
@@ -702,15 +703,12 @@ ${historyText}`
   console.log("🔑 使用密钥前缀:", process.env.TARGET_API_KEY?.slice(0, 10));
   console.log("🌐 请求URL:", process.env.TARGET_API_URL);
 
-  const model = process.env.WAKE_MODEL || "gemini-3-flash-preview";
+  const model = process.env.WAKE_MODEL || process.env.MODEL_NAME || "gemini-3-flash-preview";
   console.log("🤖 使用模型:", model);
 
   const response = await fetch(process.env.TARGET_API_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.TARGET_API_KEY}`
-    },
+    headers: buildTargetApiHeaders(),
     body: JSON.stringify({
       model: model,
       messages: wakeMessages,
