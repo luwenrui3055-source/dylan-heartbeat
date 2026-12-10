@@ -703,7 +703,7 @@ ${historyText}`
   console.log("🔑 使用密钥前缀:", process.env.TARGET_API_KEY?.slice(0, 10));
   console.log("🌐 请求URL:", process.env.TARGET_API_URL);
 
-  const model = process.env.WAKE_MODEL || "gemini-3-flash-preview";
+  const model = process.env.WAKE_MODEL || process.env.MODEL_NAME || "gemini-3-flash-preview";
   console.log("🤖 使用模型:", model);
 
   const response = await fetch(process.env.TARGET_API_URL, {
