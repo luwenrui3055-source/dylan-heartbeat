@@ -223,6 +223,8 @@ TARGET_API_CF_ACCESS_CLIENT_SECRET=
 GATEWAY_API_KEY=请改成随机长密码
 MODEL_NAME=你的模型
 WAKE_MODEL=
+XIAOKE_BASE_URL=https://你的xiaoke域名
+XIAOKE_API_KEY=你的xiaoke内部API密钥
 BARK_KEY=你的Bark设备Key
 CUSTOM_ICON_URL=https://你的图标URL（可选）
 ALLOW_PUBLIC_API=false
@@ -255,7 +257,7 @@ ADMIN_USER=admin
 ADMIN_PASSWORD=你的强密码
 ```
 
-如果上游 API 域名由 Cloudflare Access 的 Service Auth 保护，可选填写 `TARGET_API_CF_ACCESS_CLIENT_ID` 和 `TARGET_API_CF_ACCESS_CLIENT_SECRET`。Gateway 转发与自动唤醒都会带上这两个请求头。请把它们作为 Coolify 环境变量保存，不要提交真实值到 GitHub。未设置时，服务仍只发送 `Authorization: Bearer TARGET_API_KEY`。自动唤醒默认沿用 `MODEL_NAME`；如需使用不同模型，可设置 `WAKE_MODEL`。
+如果上游 API 域名由 Cloudflare Access 的 Service Auth 保护，可选填写 `TARGET_API_CF_ACCESS_CLIENT_ID` 和 `TARGET_API_CF_ACCESS_CLIENT_SECRET`。Gateway 转发与自动唤醒都会带上这两个请求头。请把它们作为 Coolify 环境变量保存，不要提交真实值到 GitHub。未设置时，服务仍只发送 `Authorization: Bearer TARGET_API_KEY`。自动唤醒默认沿用 `MODEL_NAME`；如需使用不同模型，可设置 `WAKE_MODEL`。`XIAOKE_BASE_URL` 是 xiaoke 服务的 HTTPS 根域名（不要附加 `/internal/...`），自动唤醒会通过它读取时间线并写回推送事件；`XIAOKE_API_KEY` 用于 xiaoke 内部 API 鉴权。
 
 图片消息说明：
 
