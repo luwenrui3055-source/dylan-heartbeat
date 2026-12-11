@@ -15,6 +15,7 @@ const TIMELINE_PATH = path.join(__dirname, "diary", "enhanced_messages.json");
 const PORT = Number(process.env.PORT) || 3000;
 const GATEWAY_BASE_URL = (process.env.GATEWAY_BASE_URL || `http://localhost:${PORT}`).replace(/\/+$/, "");
 const GATEWAY_URL = `${GATEWAY_BASE_URL}/internal/wake-event`;
+const XIAOKE_BASE_URL = (process.env.XIAOKE_BASE_URL || "https://saku-xiaoke.zeabur.app").replace(/\/+$/, "");
 const HEARTBEAT_URL = `${GATEWAY_BASE_URL}/internal/heartbeat`;
 const TIME_ZONE = resolveTimeZone();
 const WEATHER_TIMEOUT_MS = 5000;
@@ -27,7 +28,7 @@ async function recordPushToTimeline(eventContent) {
   try {
     console.log("🔵 写入推送记录到 xiaoke");
     
-    const response = await fetch('https://saku-xiaoke.zeabur.app/internal/events', {
+    const response = await fetch(`${XIAOKE_BASE_URL}/internal/events`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${process.env.XIAOKE_API_KEY}`,
@@ -406,7 +407,7 @@ function parseTimelineTimestamp(value) {
 }
 async function getXiaokeHistory(limit = 20) {
   try {
-    const response = await fetch('https://saku-xiaoke.zeabur.app/internal/timeline?limit=' + limit, {
+    const response = await fetch(`${XIAOKE_BASE_URL}/internal/timeline?limit=${limit}`, {
       headers: { 'Authorization': `Bearer ${process.env.XIAOKE_API_KEY}`}
     });
     
@@ -426,8 +427,7 @@ async function getLastUserTime(messages) {
   // 优先从 xiaoke API 获取
   try {
     console.log('📡 正在调用 xiaoke API...');
-    const xiaokeBase = process.env.XIAOKE_BASE_URL || 'https://saku-xiaoke.zeabur.app';
-    const response = await fetch(`${xiaokeBase}/internal/timeline?limit=20`, {
+    const response = await fetch(`${XIAOKE_BASE_URL}/internal/timeline?limit=20`, {
       headers: { 'Authorization': `Bearer ${process.env.XIAOKE_API_KEY }` }
     });
     
